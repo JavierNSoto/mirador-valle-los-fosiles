@@ -1,0 +1,94 @@
+---
+// src/components/Gallery.astro
+
+const imagenes = [
+    {
+        src: "/images/galeria/galeria-01.jpg",
+        alt: "Vista panorámica del Lago General Carrera",
+        clase: "gallery-item-large",
+    },
+    {
+        src: "/images/galeria/galeria-02.jpg",
+        alt: "Montañas y vegetación patagónica",
+        clase: "",
+    },
+    {
+        src: "/images/galeria/galeria-03.jpg",
+        alt: "Vista del entorno natural del proyecto",
+        clase: "",
+    },
+    {
+        src: "/images/galeria/galeria-04.jpg",
+        alt: "Paisaje cercano a Puerto Guadal",
+        clase: "",
+    },
+    {
+        src: "/images/galeria/galeria-05.jpg",
+        alt: "Atardecer en la Patagonia",
+        clase: "gallery-item-wide",
+    },
+];
+---
+
+<section
+        class="section gallery-section"
+        id="galeria"
+        aria-labelledby="galeria-title"
+>
+    <div class="container">
+        <div class="section-heading section-heading-centered reveal">
+            <p class="section-eyebrow">Galería</p>
+
+            <h2 id="galeria-title">
+                Descubre el paisaje
+            </h2>
+
+            <p>
+                Una selección de imágenes del proyecto y su entorno natural.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            {
+                imagenes.map((imagen, index) => (
+                        <button
+                                class={`gallery-item ${imagen.clase} reveal`}
+                                type="button"
+                                data-gallery-image={imagen.src}
+                                data-gallery-alt={imagen.alt}
+                                aria-label={`Ampliar fotografía ${index + 1}`}
+                        >
+                            <img
+                                    src={imagen.src}
+                                    alt={imagen.alt}
+                                    width="1200"
+                                    height="900"
+                                    loading="lazy"
+                            />
+                        </button>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<dialog
+        class="gallery-modal"
+        id="gallery-modal"
+        aria-label="Vista ampliada de la galería"
+>
+    <button
+            class="gallery-close"
+            id="gallery-close"
+            type="button"
+            aria-label="Cerrar imagen"
+    >
+        Cerrar
+    </button>
+
+    <img
+            id="gallery-modal-image"
+            src=""
+            alt=""
+    />
+</dialog>

@@ -1,0 +1,74 @@
+---
+// src/components/Environment.astro
+
+const lugares = [
+    {
+        nombre: "Lago General Carrera",
+        descripcion:
+            "Aguas turquesas, montañas nevadas y paisajes característicos de la Patagonia.",
+        imagen: "/images/entorno/lago-general-carrera.jpg",
+    },
+    {
+        nombre: "Capillas de Mármol",
+        descripcion:
+            "Uno de los atractivos naturales más reconocidos de la Región de Aysén.",
+        imagen: "/images/entorno/capillas-de-marmolcapillas-de-marmol.jpg",
+    },
+    {
+        nombre: "Río Baker",
+        descripcion:
+            "Naturaleza, pesca, rafting y recorridos junto a uno de los ríos más importantes de Chile.",
+        imagen: "/images/entorno/rio-baker.jpg",
+    },
+    {
+        nombre: "Vida al aire libre",
+        descripcion:
+            "Senderismo, cabalgatas, fotografía y experiencias en contacto con la naturaleza.",
+        imagen: "/images/entorno/vida-al-aire-libre.jpg",
+    },
+];
+---
+
+<section
+        class="section environment-section"
+        id="entorno"
+        aria-labelledby="entorno-title"
+>
+    <div class="container">
+        <div class="section-heading section-heading-centered reveal">
+            <p class="section-eyebrow">
+                Entorno
+            </p>
+
+            <h2 id="entorno-title">
+                Naturaleza y experiencias inolvidables
+            </h2>
+
+            <p>
+                Un punto privilegiado para conocer algunos de los paisajes y atractivos
+                más importantes de la Patagonia chilena.
+            </p>
+        </div>
+
+        <div class="environment-grid">
+            {
+                lugares.map((lugar) => (
+                        <article class="environment-card reveal">
+                            <img
+                                    src={lugar.imagen}
+                                    alt={lugar.nombre}
+                                    width="900"
+                                    height="650"
+                                    loading="lazy"
+                            />
+
+                            <div class="environment-content">
+                                <h3>{lugar.nombre}</h3>
+                                <p>{lugar.descripcion}</p>
+                            </div>
+                        </article>
+                ))
+            }
+        </div>
+    </div>
+</section>

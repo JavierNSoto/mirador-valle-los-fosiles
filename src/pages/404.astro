@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+        title="Página no encontrada | Mirador Valle Los Fósiles"
+        description="La página solicitada no se encuentra disponible."
+        robots="noindex, nofollow"
+>
+    <main class="error-page">
+        <div class="error-background" aria-hidden="true">
+            <img
+                    src="/images/hero/hero-principal.jpg"
+                    alt=""
+                    width="1920"
+                    height="1080"
+                    loading="eager"
+            />
+        </div>
+
+        <div class="error-overlay" aria-hidden="true"></div>
+
+        <a
+                class="error-brand"
+                href="/"
+                aria-label="Ir al inicio de Mirador Valle Los Fósiles"
+        >
+            <img
+                    src="/images/Logo.png"
+                    alt="Mirador Valle Los Fósiles"
+                    width="280"
+                    height="90"
+            />
+        </a>
+
+        <section class="error-content" aria-labelledby="error-title">
+            <p class="error-eyebrow">
+                Error 404
+            </p>
+
+            <span class="error-code" aria-hidden="true">
+        404
+      </span>
+
+            <h1 id="error-title">
+                Este camino no lleva a ninguna página
+            </h1>
+
+            <p class="error-description">
+                La dirección que intentas visitar no existe, cambió de ubicación
+                o ya no se encuentra disponible.
+            </p>
+
+            <div class="error-actions">
+                <a class="button button-primary" href="/">
+                    Volver al inicio
+                </a>
+
+                <a class="button error-button-secondary" href="/#contacto">
+                    Ir a contacto
+                </a>
+            </div>
+
+            <div class="error-route" aria-hidden="true">
+                <span class="error-route-point"></span>
+                <span class="error-route-line"></span>
+                <span class="error-route-point"></span>
+            </div>
+
+            <p class="error-location">
+                Puerto Guadal · Región de Aysén · Chile
+            </p>
+        </section>
+    </main>
+</Layout>

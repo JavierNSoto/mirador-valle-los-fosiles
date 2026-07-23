@@ -1,0 +1,68 @@
+---
+// src/components/Hero.astro
+---
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-background">
+        <img
+                src="/images/hero/hero-principal.png"
+                alt="Paisaje patagónico de Mirador Valle Los Fósiles"
+                width="1920"
+                height="1080"
+                fetchpriority="high"
+        />
+    </div>
+
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+        <p class="hero-eyebrow">Patagonia chilena</p>
+
+        <h1 id="hero-title">
+            Un lugar para conectar con la naturaleza
+        </h1>
+
+        <p class="hero-description">
+            Parcelas de 5.000 m² rodeadas de montañas, vegetación nativa y
+            paisajes únicos cerca del Lago General Carrera.
+        </p>
+
+        <div class="hero-actions">
+            <a class="button button-primary" href="#proyecto">
+                Conocer el proyecto
+            </a>
+
+            <a class="button button-secondary" href="#contacto">
+                Solicitar información
+            </a>
+        </div>
+    </div>
+
+    <a class="hero-scroll" href="#descripcion">
+        Descubrir
+    </a>
+</section>
+
+<section class="highlights" aria-label="Características principales">
+    <div class="container highlights-grid">
+        <article class="highlight-item">
+            <strong>17</strong>
+            <span>Parcelas</span>
+        </article>
+
+        <article class="highlight-item">
+            <strong>5.000 m²</strong>
+            <span>Superficie aproximada</span>
+        </article>
+
+        <article class="highlight-item">
+            <strong>12 km</strong>
+            <span>Desde Puerto Guadal</span>
+        </article>
+
+        <article class="highlight-item">
+            <strong>Patagonia</strong>
+            <span>Entorno natural único</span>
+        </article>
+    </div>
+</section>

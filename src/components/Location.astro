@@ -1,0 +1,93 @@
+---
+// src/components/Location.astro
+
+const rutaGoogleMaps =
+    "https://www.google.cl/maps/dir/-45.5716285,-72.0692897/-46.7843289,-72.5966637/@-46.2299558,-73.4690769,8z/data=!4m2!4m1!3e0?hl=es-419";
+---
+
+<section
+        class="section location-section"
+        id="como-llegar"
+        aria-labelledby="ubicacion-title"
+>
+    <div class="container location-layout">
+        <div class="location-content reveal">
+            <p class="section-eyebrow">
+                ¿Cómo llegar?
+            </p>
+
+            <h2 id="ubicacion-title">
+                En el corazón de la Región de Aysén
+            </h2>
+
+            <p>
+                Mirador Valle Los Fósiles se encuentra cerca de Puerto Guadal,
+                al sur del Lago General Carrera y conectado mediante la
+                Carretera Austral.
+            </p>
+
+            <div class="route-list">
+                <article class="route-item">
+                    <strong>Desde Balmaceda</strong>
+
+                    <p>
+                        Continúa por la Carretera Austral en dirección sur,
+                        pasando por Coyhaique, Villa Cerro Castillo y Puerto Río Tranquilo.
+                    </p>
+                </article>
+
+                <article class="route-item">
+                    <strong>Desde Coyhaique</strong>
+
+                    <p>
+                        Toma la Ruta 7 hacia el sur hasta llegar al sector de Puerto Guadal.
+                    </p>
+                </article>
+
+                <article class="route-item">
+                    <strong>Desde Puerto Guadal</strong>
+
+                    <p>
+                        El proyecto se encuentra aproximadamente a 12 kilómetros
+                        de la localidad.
+                    </p>
+                </article>
+            </div>
+
+            <a
+                    class="button button-primary"
+                    href={rutaGoogleMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                Ver ruta en Google Maps
+            </a>
+        </div>
+
+        <div class="location-map reveal">
+            <iframe
+                    src="https://www.google.com/maps?q=-46.7843289,-72.5966637&z=12&output=embed"
+                    title="Ubicación de Mirador Valle Los Fósiles"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+            ></iframe>
+
+            <div class="map-information">
+                <strong>Mirador Valle Los Fósiles</strong>
+
+                <span>
+          Puerto Guadal, Región de Aysén
+        </span>
+
+                <a
+                        href={rutaGoogleMaps}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                >
+                    Cómo llegar
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

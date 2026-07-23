@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    robots?: string;
+}
+
+const {
+    title = "Mirador Valle Los Fósiles | Patagonia",
+    description = "Parcelas de 5.000 m² en un entorno privilegiado de la Patagonia, cerca de Puerto Guadal y el Lago General Carrera.",
+    image = "/images/hero/hero-principal.jpg",
+    robots = "index, follow",
+} = Astro.props;
+
+const baseURL = Astro.site ?? Astro.url.origin;
+
+const canonicalURL = new URL(
+    Astro.url.pathname,
+    baseURL
+).toString();
+
+const socialImage = new URL(
+    image,
+    baseURL
+).toString();
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+    />
+
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#1b2d21" />
+
+    <link rel="canonical" href={canonicalURL} />
+
+    <link
+            rel="icon"
+            href="/favicon.png"
+            type="image/png"
+    />
+
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mirador Valle Los Fósiles" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImage} />
+    <meta
+            property="og:image:alt"
+            content="Mirador Valle Los Fósiles en la Patagonia chilena"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <title>{title}</title>
+</head>
+
+<body>
+<a class="skip-link" href="#contenido">
+    Ir al contenido principal
+</a>
+
+<slot />
+
+<script>
+    import "../scripts/main.js";
+</script>
+</body>
+</html>

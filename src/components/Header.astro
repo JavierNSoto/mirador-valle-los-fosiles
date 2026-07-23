@@ -1,0 +1,75 @@
+---
+// src/components/Header.astro
+
+const navigation = [
+    {
+        label: "Descripción",
+        href: "#descripcion",
+    },
+    {
+        label: "Proyecto",
+        href: "#proyecto",
+    },
+    {
+        label: "Entorno",
+        href: "#entorno",
+    },
+    {
+        label: "¿Cómo llegar?",
+        href: "#como-llegar",
+    },
+    {
+        label: "Galería",
+        href: "#galeria",
+    },
+    {
+        label: "Contacto",
+        href: "#contacto",
+    },
+];
+---
+
+<header class="site-header" id="site-header">
+    <div class="container header-container">
+        <a
+                class="brand"
+                href="#inicio"
+                aria-label="Ir al inicio de Mirador Valle Los Fósiles"
+        >
+            <img
+                    class="brand-logo"
+                    src="/images/Logo.png"
+                    alt="Mirador Valle Los Fósiles"
+                    width="240"
+                    height="70"
+            />
+        </a>
+
+        <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menú de navegación"
+                aria-controls="main-navigation"
+                aria-expanded="false"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+
+        <nav
+                class="main-navigation"
+                id="main-navigation"
+                aria-label="Navegación principal"
+        >
+            {
+                navigation.map((item) => (
+                        <a href={item.href}>
+                            {item.label}
+                        </a>
+                ))
+            }
+        </nav>
+    </div>
+</header>

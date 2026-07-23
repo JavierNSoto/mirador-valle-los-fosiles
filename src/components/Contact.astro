@@ -1,0 +1,156 @@
+---
+// src/components/Contact.astro
+---
+
+<section
+        class="section contact-section"
+        id="contacto"
+        aria-labelledby="contacto-title"
+>
+    <div class="container contact-layout">
+        <div class="contact-information reveal">
+            <p class="section-eyebrow">
+                Contacto
+            </p>
+
+            <h2 id="contacto-title">
+                Solicita más información
+            </h2>
+
+            <p>
+                Completa el formulario y nos pondremos en contacto contigo para
+                entregarte más detalles sobre el proyecto y sus parcelas.
+            </p>
+
+            <div class="contact-details">
+                <p>
+                    <strong>Ubicación</strong>
+                    Puerto Guadal, Región de Aysén
+                </p>
+
+                <p>
+                    <strong>Atención</strong>
+                    Consultas y coordinación previa
+                </p>
+            </div>
+        </div>
+
+        <form
+                class="contact-form reveal"
+                id="contact-form"
+                action="/api/enviar-contacto.php"
+                method="POST"
+                novalidate
+        >
+            <div
+                    class="form-alert"
+                    id="form-alert"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+            ></div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="nombre">
+                        Nombre
+                    </label>
+
+                    <input
+                            id="nombre"
+                            name="nombre"
+                            type="text"
+                            maxlength="80"
+                            autocomplete="name"
+                            required
+                    />
+
+                    <small class="field-error"></small>
+                </div>
+
+                <div class="form-field">
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                            id="correo"
+                            name="correo"
+                            type="email"
+                            maxlength="120"
+                            autocomplete="email"
+                            required
+                    />
+
+                    <small class="field-error"></small>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <label for="telefono">
+                    Teléfono
+                </label>
+
+                <input
+                        id="telefono"
+                        name="telefono"
+                        type="tel"
+                        maxlength="30"
+                        autocomplete="tel"
+                />
+
+                <small class="field-error"></small>
+            </div>
+
+            <div class="form-field">
+                <label for="mensaje">
+                    Mensaje
+                </label>
+
+                <textarea
+                        id="mensaje"
+                        name="mensaje"
+                        rows="6"
+                        maxlength="1500"
+                        required
+                ></textarea>
+
+                <small class="field-error"></small>
+            </div>
+
+            <div class="honeypot" aria-hidden="true">
+                <label for="website">
+                    No completar este campo
+                </label>
+
+                <input
+                        id="website"
+                        name="website"
+                        type="text"
+                        tabindex="-1"
+                        autocomplete="off"
+                />
+            </div>
+
+            <label class="privacy-check">
+                <input
+                        name="privacidad"
+                        type="checkbox"
+                        value="aceptada"
+                        required
+                />
+
+                <span>
+          Acepto que mis datos sean utilizados para responder esta solicitud.
+        </span>
+            </label>
+
+            <button
+                    class="button button-primary form-submit"
+                    type="submit"
+            >
+                Enviar mensaje
+            </button>
+        </form>
+    </div>
+</section>
